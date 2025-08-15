@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Mr. Wiggles: The Cat Who Follows Jesus (For the Snacks!)</title>
+  <!-- Open Graph Meta Tags for Link Preview -->
+  <meta property="og:title" content="Meet Mr. Wiggles: The Cat Who Follows Jesus (For the Snacks!)">
+  <meta property="og:description" content="A hilarious, faith-aware animated series for families who want laughs with heart.">
+  <meta property="og:image" content="thumbnail.jpg">
+  <meta property="og:url" content="https://mr-wiggles-site.vercel.app">
+  <meta property="og:type" content="website">
+  
+  <!-- Vercel Analytics -->
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+  
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+    }
+    header, main, footer {
+      padding: 20px;
+      text-align: center;
+    }
+    h1, h2 {
+      color: #2c3e50;
+    }
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .video-container video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .cta-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #e67e22;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .cta-button:hover {
+      background-color: #d35400;
+    }
+    .signup-form {
+      max-width: 500px;
+      margin: 20px auto;
+    }
+    .signup-form input, .signup-form button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .signup-form button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .signup-form button:hover {
+      background-color: #2980b9;
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 20px auto;
+    }
+    .feature {
+      flex: 1 1 300px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    footer {
+      margin-top: auto;
+      background-color: #2c3e50;
+      color: white;
+    }
+    footer a {
+      color: #e67e22;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .sound-prompt {
+      font-style: italic;
+      color: #e67e22;
+      margin-top: 5px;
+    }
+    .success-message {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border: 1px solid #c3e6cb;
+      border-radius: 5px;
+      margin: 10px 0;
+      display: none;
+    }
+    .error-message {
+      background-color: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border: 1px solid #f5c6cb;
+      border-radius: 5px;
+      margin: 10px 0;
+      display: none;
+    }
+    @media (max-width: 768px) {
+      header, main, footer {
+        padding: 10px;
+      }
+      .feature {
+        flex: 1 1 100%;
+      }
+      .video-container {
+        max-width: 95vw;
+        margin: 0 auto;
+      }
+      .video-container video {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meet Mr. Wiggles: The Cat Who Follows Jesus (For the Snacks!)</h1>
+    <p>A hilarious, faith-aware animated series for families who want laughs with heart. <span class="sound-prompt">Click for sound!</span></p>
+    <div class="video-container">
+      <video autoplay muted loop playsinline controls>
+        <source src="mr_wiggles_trailer.mp4" type="video/mp4">
+        Your browser does not support the video tag. <a href="mr_wiggles_trailer.mp4">Download the video</a> to watch it.
+      </video>
+    </div>
+    <a href="#signup" class="cta-button">Join the Movement!</a>
+  </header>
+
+  <main>
+    <section id="signup">
+      <h2>Be Part of the Mr. Wiggles Movement</h2>
+      <p>Sign up to get exclusive updates, vote on Mr. Wiggles' next adventures, and help shape the future of faith-driven entertainment.</p>
+      
+      <div id="success-message" class="success-message">
+        Thanks for subscribing! Check your email for confirmation.
+      </div>
+      <div id="error-message" class="error-message">
+        Oops! Something went wrong. Please try again.
+      </div>
+      
+      <form class="signup-form" 
+            action="https://app.us4.list-manage.com/subscribe/post?u=ca0b20880c4b7009f8c6319e9&id=60a3c9abaa&f_id=003a04e3f0" 
+            method="post" 
+            id="mc-embedded-subscribe-form" 
+            name="mc-embedded-subscribe-form" 
+            class="validate"
+            novalidate>
+        
+        <input type="email" 
+               value="" 
+               name="EMAIL" 
+               class="required email" 
+               id="mce-EMAIL" 
+               placeholder="Email Address *" 
+               required>
+               
+        <input type="text" 
+               value="" 
+               name="FNAME" 
+               class="" 
+               id="mce-FNAME" 
+               placeholder="First Name">
+               
+        <input type="text" 
+               value="" 
+               name="LNAME" 
+               class="" 
+               id="mce-LNAME" 
+               placeholder="Last Name">
+        
+        <!-- Real people should not fill this in and expect good things -->
+        <div style="position: absolute; left: -5000px;" aria-hidden="true">
+          <input type="text" name="b_ca0b20880c4b7009f8c6319e9_60a3c9abaa" tabindex="-1" value="">
+        </div>
+        
+        <input type="submit" value="Join Now" name="subscribe" id="mc-embedded-subscribe" class="button">
+      </form>
+    </section>
+
+    <section>
+      <h2>Why Mr. Wiggles?</h2>
+      <p>Mr. Wiggles is a snack-obsessed cat who stumbles into biblical history—and hilariously misinterprets it all. Think <em>Shrek</em> meets <em>VeggieTales</em> with a TikTok twist. Perfect for kids, parents, and anyone who loves smart, clean comedy.</p>
+      <div class="features">
+        <div class="feature">
+          <h3>Faith-Aware Fun</h3>
+          <p>Irreverent but never mocking, Mr. Wiggles brings ancient stories to life with humor and heart.</p>
+        </div>
+        <div class="feature">
+          <h3>Viral-Ready Shorts</h3>
+          <p>Bite-sized episodes built for sharing on TikTok, YouTube, and Instagram.</p>
+        </div>
+        <div class="feature">
+          <h3>Fan-Driven Stories</h3>
+          <p>With our platform, YOU pitch Mr. Wiggles' next adventure—anywhere from the Bible to history!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Majority Media. All rights reserved.</p>
+    <div>
+      <a href="https://instagram.com">Instagram</a>
+      <a href="https://tiktok.com">TikTok</a>
+      <a href="https://youtube.com">YouTube</a>
+    </div>
+  </footer>
+
+  <script>
+    // Ensure page loads at top
+    window.addEventListener('load', function() {
+      window.scrollTo(0, 0);
+    });
+
+    // Handle form submission
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('mc-embedded-subscribe-form');
+      const successMsg = document.getElementById('success-message');
+      const errorMsg = document.getElementById('error-message');
+      
+      form.addEventListener('submit', function(e) {
+        // Hide any existing messages
+        successMsg.style.display = 'none';
+        errorMsg.style.display = 'none';
+        
+        // Create hidden iframe for form submission
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.name = 'mc-form-target';
+        document.body.appendChild(iframe);
+        
+        // Set form target to iframe
+        form.target = 'mc-form-target';
+        
+        // Show success message after brief delay
+        setTimeout(function() {
+          successMsg.style.display = 'block';
+          form.reset();
+        }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>
